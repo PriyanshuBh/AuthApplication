@@ -40,7 +40,7 @@ A complete full-stack web application built with **Node.js/Express**, **Next.js*
 
 ## 📁 Project Structure
 
-\`\`\`
+```
 ├── backend/
 │   ├── src/
 │   │   ├── config/
@@ -81,7 +81,7 @@ A complete full-stack web application built with **Node.js/Express**, **Next.js*
 │   └── auth-context.tsx         # Authentication context
 │
 └── .env.example                 # Frontend env template
-\`\`\`
+```
 
 ## 🚀 Getting Started
 
@@ -93,64 +93,64 @@ A complete full-stack web application built with **Node.js/Express**, **Next.js*
 ### Backend Setup
 
 1. **Navigate to backend directory**
-   \`\`\`bash
+   ```bash
    cd backend
-   \`\`\`
+   ```
 
 2. **Install dependencies**
-   \`\`\`bash
+     ```bash
    npm install
-   \`\`\`
+    ```
 
 3. **Setup environment variables**
-   \`\`\`bash
+     ```bash
    cp .env.example .env
-   \`\`\`
+     ```
    
    Edit `.env` with your PostgreSQL connection string:
-   \`\`\`env
+    ```env
    DATABASE_URL=postgresql://user:password@localhost:5432/auth_db
    JWT_SECRET=your-super-secret-key-change-in-production
    JWT_EXPIRATION=7d
    NODE_ENV=development
    PORT=5000
    CORS_ORIGIN=http://localhost:3000
-   \`\`\`
+   ```
 
 4. **Generate Prisma Client & Run migrations**
-   \`\`\`bash
+     ```bash
    npm run prisma:generate
    npm run prisma:migrate
-   \`\`\`
+    ```
 
 5. **Start the backend server**
-   \`\`\`bash
+   ```bash
    npm run dev
-   \`\`\`
+   ```
    
    Server will be running on `http://localhost:5000`
 
 ### Frontend Setup
 
 1. **Install dependencies**
-   \`\`\`bash
+  ```bash
    npm install
-   \`\`\`
+  ```
 
 2. **Setup environment variables**
-   \`\`\`bash
+  ```bash
    cp .env.example .env.local
-   \`\`\`
+   ```
    
    Edit `.env.local`:
-   \`\`\`env
+    ```env
    NEXT_PUBLIC_API_URL=http://localhost:5000
-   \`\`\`
+    ```
 
 3. **Start the development server**
-   \`\`\`bash
+    ```bash
    npm run dev
-   \`\`\`
+   ```
    
    Frontend will be running on `http://localhost:3000`
 
@@ -223,7 +223,7 @@ A complete full-stack web application built with **Node.js/Express**, **Next.js*
 ## 📊 Database Schema
 
 ### Users Table
-\`\`\`sql
+  ```sql
 - id (PRIMARY KEY)
 - email (UNIQUE)
 - password (hashed)
@@ -231,17 +231,17 @@ A complete full-stack web application built with **Node.js/Express**, **Next.js*
 - role (USER | ADMIN)
 - createdAt
 - updatedAt
-\`\`\`
+  ```
 
 ### Items Table
-\`\`\`sql
+  ```sql
 - id (PRIMARY KEY)
 - title
 - description
 - userId (FOREIGN KEY → users.id)
 - createdAt
 - updatedAt
-\`\`\`
+  ```
 
 ## 🚢 Deployment
 
@@ -280,7 +280,7 @@ A complete full-stack web application built with **Node.js/Express**, **Next.js*
 ### Alternative: Deploy with Docker
 
 **Backend Dockerfile:**
-\`\`\`dockerfile
+  ```dockerfile
 FROM node:18-alpine
 WORKDIR /app
 COPY package*.json ./
@@ -289,10 +289,10 @@ COPY . .
 RUN npm run build && npm run prisma:generate
 EXPOSE 5000
 CMD ["npm", "run", "start"]
-\`\`\`
+  ```
 
 **Frontend Dockerfile:**
-\`\`\`dockerfile
+  ```dockerfile
 FROM node:18-alpine AS builder
 WORKDIR /app
 COPY package*.json ./
@@ -307,7 +307,7 @@ COPY package*.json ./
 RUN npm ci --only=production
 EXPOSE 3000
 CMD ["npm", "run", "start"]
-\`\`\`
+  ```
 
 ## 📝 Database Setup (Cloud Options)
 
@@ -324,14 +324,14 @@ CMD ["npm", "run", "start"]
 4. Add to `.env`: `DATABASE_URL=postgresql://...`
 
 ### Option 3: Local PostgreSQL
-\`\`\`bash
+  ```bash
 # macOS
 brew install postgresql
 brew services start postgresql
 
 # Create database
 createdb auth_db
-\`\`\`
+  ```
 
 ## 🔍 Security Best Practices Implemented
 
@@ -347,30 +347,30 @@ createdb auth_db
 ## 📈 Optional Enhancements
 
 ### 1. Advanced Search & Filtering
-\`\`\`typescript
+  ```typescript
 // Add search to user dashboard
 const [searchQuery, setSearchQuery] = useState("");
 const filteredItems = items.filter(item =>
   item.title.toLowerCase().includes(searchQuery.toLowerCase())
 );
-\`\`\`
+  ```
 
 ### 2. Pagination
-\`\`\`typescript
+  ```typescript
 // Add pagination to admin dashboard
 const [page, setPage] = useState(1);
 const itemsPerPage = 10;
 const paginatedItems = items.slice((page - 1) * itemsPerPage, page * itemsPerPage);
-\`\`\`
+  ```
 
 ### 3. Email Verification
 - Send verification email on signup
 - Verify email before account activation
 
 ### 4. Rate Limiting
-\`\`\`bash
+  ```bash
 npm install express-rate-limit
-\`\`\`
+  ```
 
 ### 5. Refresh Tokens
 - Implement refresh token rotation
